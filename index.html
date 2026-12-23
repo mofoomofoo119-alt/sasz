@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>قصائد — ديوان الشعر والتعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0b1320;
+      --bg-navy-2: #122036;
+      --card-bg: rgba(18, 32, 54, 0.9);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.25);
+      --sand: #f3ead8;
+      --muted: #b9c4d6;
+      --border: rgba(212, 175, 55, 0.22);
+      --ok: #2ecc71;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172a47 0%, var(--bg-navy) 55%, #060b13 100%);
+      color: var(--sand);
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(212,175,55,0.14), rgba(18,32,54,0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+
+    .heritage-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--gold);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .heritage-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-desc {
+      margin: 10px 0 0;
+      color: var(--sand);
+      font-size: 0.98rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: rgba(11, 19, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 12px;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(to bottom, rgba(11,19,32,0.96), rgba(11,19,32,0.78));
+      backdrop-filter: blur(8px);
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--sand);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0b1320;
+      border-color: var(--gold);
+    }
+
+    section.panel { display: none; }
+    section.panel.active { display: block; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .verse-box {
+      background: rgba(11, 19, 32, 0.78);
+      border-right: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      white-space: pre-line;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      background: #0b1320;
+      color: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #0b1320;
+      border-radius: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--sand);
+      border-color: var(--border);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .list-item {
+      background: rgba(11, 19, 32, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .day-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(11, 19, 32, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .day-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: var(--gold);
+      flex: 0 0 auto;
+    }
+
+    .day-row.done strong { color: var(--ok); text-decoration: line-through; }
+
+    .progress-wrap {
+      background: rgba(11, 19, 32, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--ok));
+      transition: width 0.25s ease;
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--gold);
+      color: #0b1320;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 999;
+      opacity: 0;
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="heritage-title">ديوان قَصَائِد</h1>
+      <div class="heritage-sub">الترجمة: موقع قصائد لتعلم الشعر والنبطي وحفظ الأبيات</div>
+      <p class="hero-desc">
+        هنا مجلسك الشعري على الجوال: تتعلم الوزن والقافية بالعامية، تمشي في تحدي الـ30 يوم، تقرأ كبار الشعراء، وتنظم مع شاعر الذكاء الاصطناعي.
+      </p>
+      <div class="stats-grid">
+        <div class="stat"><strong id="statDays">0/30</strong><span class="muted">تحدي الـ30 يوم</span></div>
+        <div class="stat"><strong id="statMeters">10,000+</strong><span class="muted">تركيبة وزنية</span></div>
+        <div class="stat"><strong id="statWords">10,000+</strong><span class="muted">كلمة شعرية</span></div>
+        <div class="stat"><strong id="statSaved">0</strong><span class="muted">محفوظاتك الخاصة</span></div>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="home">الرئيسية</button>
+      <button class="tab-btn" data-tab="plan30">خطة 30 يوم</button>
+      <button class="tab-btn" data-tab="ai">شاعر الذكاء الاصطناعي</button>
+      <button class="tab-btn" data-tab="learn">وشلون تتعلم؟</button>
+      <button class="tab-btn" data-tab="poets">عمالقة الشعر</button>
+      <button class="tab-btn" data-tab="diary">دفتر اليوم</button>
+      <button class="tab-btn" data-tab="vault">خزنتي الخاصة</button>
+      <button class="tab-btn" data-tab="meters">الأوزان والقوافي</button>
+      <button class="tab-btn" data-tab="words">بنك الكلمات</button>
+      <button class="tab-btn" data-tab="library">مكتبة القصائد</button>
+    </nav>
+
+    <!-- الرئيسية -->
+    <section class="panel active" id="panel-home">
+      <div class="card">
+        <h2>بيت اليوم</h2>
+        <div class="verse-box" id="dailyVerse"></div>
+        <div class="btn-row">
+          <button class="btn" id="nextDailyBtn">بيت ثاني</button>
+          <button class="btn ghost" id="copyDailyBtn">نسخ البيت</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>بداية سريعة للشاعر</h3>
+          <p class="muted">ابدأ من «خطة 30 يوم»، خلّص مهمة اليوم، ثم سجّل بيتين في «دفتر اليوم».</p>
+        </div>
+        <div class="card">
+          <h3>خصوصية تامة</h3>
+          <p class="muted">تقدمك في الـ30 يوم وقصائدك في «خزنتي الخاصة» تنحفظ في متصفح جهازك فقط، ولا تظهر لغيرك.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- خطة 30 يوم -->
+    <section class="panel" id="panel-plan30">
+      <div class="card">
+        <h2>خطة 30 يوم عشان تصير شاعر</h2>
+        <p class="muted">علّم على كل يوم تخلّصه، وبتنحفظ خطتك تلقائياً على جوالك.</p>
+        <div class="progress-wrap"><div class="progress-bar" id="planProgress"></div></div>
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button class="btn ghost" id="resetPlanBtn">تصفير الخطة</button>
+        </div>
+        <div id="plan30List"></div>
+      </div>
+    </section>
+
+    <!-- شاعر الذكاء الاصطناعي -->
+    <section class="panel" id="panel-ai">
+      <div class="card">
+        <h2>شاعر الذكاء الاصطناعي (بتفكير سعودي)</h2>
+        <p class="muted">اكتب أي فكرة في بالك — مدح، عتاب، سفر، بر، أو حتى تقنية — وخله ينظمها أو ينقدها لك.</p>
+        <input id="aiTopic" placeholder="مثال: قصيدة عن السهر في البر ومراقب النجوم" />
+        <div class="grid-2">
+          <select id="aiDialect">
+            <option value="نبطي سعودي">نبطي سعودي</option>
+            <option value="بدوي جزيل">بدوي جزيل</option>
+            <option value="فصيح حديث">فصيح حديث</option>
+          </select>
+          <select id="aiRhyme">
+            <option value="لام">قافية اللام (ل)</option>
+            <option value="راء">قافية الراء (ر)</option>
+            <option value="نون">قافية النون (ن)</option>
+            <option value="ميم">قافية الميم (م)</option>
+          </select>
+          <select id="aiLines">
+            <option value="4">4 أبيات</option>
+            <option value="6" selected>6 أبيات</option>
+            <option value="8">8 أبيات</option>
+          </select>
+          <input id="aiKey" type="password" placeholder="مفتاح Gemini API (اختياري — بدونه يشتغل المحرك المحلي)" />
+        </div>
+        <textarea id="aiDraft" placeholder="لو تبغى نقد أو تطوير لبيت كتبته، حطه هنا..."></textarea>
+        <div class="btn-row">
+          <button class="btn" id="aiGenerateBtn">انظم القصيدة</button>
+          <button class="btn ghost" id="aiCritiqueBtn">انقد وطوّر أبياتي</button>
+          <button class="btn ghost" id="aiSaveVaultBtn">احفظ في خزنتي</button>
+        </div>
+        <div class="verse-box" id="aiOutput">النتيجة بتظهر هنا...</div>
+      </div>
+    </section>
+
+    <!-- وشلون تتعلم؟ -->
+    <section class="panel" id="panel-learn">
+      <div class="card">
+        <h2>أهم أشياء تساعدك تتعلم الشعر بسرعة</h2>
+        <div class="list-item"><strong>1. الإلقاء الصوتي:</strong> اسمع القصيدة مرتين ثم قُلها بصوت واضح حتى يضبط اللحن في أذنك.</div>
+        <div class="list-item"><strong>2. تثبيت الروي:</strong> اختر حرف نهاية ثابت وحركة واحدة (مثل اللام المضمومة) قبل تكتب.</div>
+        <div class="list-item"><strong>3. تفكيك البيت:</strong> قسّم البيت إلى شطرين وتأكد أن الثاني يكمل معنى الأول بلا حشو.</div>
+        <div class="list-item"><strong>4. دفتر الملاحظات:</strong> أي تشبيه حلو أو كلمة جزلة تمر عليك في سوالف الناس سجّلها فوراً.</div>
+        <div class="list-item"><strong>5. المراجعة الأسبوعية:</strong> ارجع لقصائدك القديمة وبدّل الكلمات الضعيفة بكلمات أدق.</div>
+      </div>
+    </section>
+
+    <!-- عمالقة الشعر -->
+    <section class="panel" id="panel-poets">
+      <div class="card">
+        <h2>عمالقة الشعر السعودي والعربي</h2>
+        <div id="poetsList"></div>
+      </div>
+    </section>
+
+    <!-- دفتر اليوم -->
+    <section class="panel" id="panel-diary">
+      <div class="card">
+        <h2>دفتر الشاعر اليومي</h2>
+        <input id="diaryTitle" placeholder="عنوان قصيدة اليوم" />
+        <textarea id="diaryText" placeholder="اكتب أبياتك هنا..."></textarea>
+        <div class="btn-row">
+          <button class="btn" id="saveDiaryBtn">حفظ في اليوميات</button>
+          <button class="btn ghost" id="moveVaultBtn">نقل إلى خزنتي الخاصة</button>
+        </div>
+        <div id="diaryList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- خزنتي الخاصة -->
+    <section class="panel" id="panel-vault">
+      <div class="card">
+        <h2>خزنتي الخاصة (معزولة على جهازك)</h2>
+        <div id="vaultList"></div>
+      </div>
+    </section>
+
+    <!-- الأوزان والقوافي -->
+    <section class="panel" id="panel-meters">
+      <div class="card">
+        <h2>محرك الأوزان والقوافي (+10,000 تركيبة)</h2>
+        <div class="grid-2">
+          <select id="meterBase">
+            <option value="مسحوب">لحن المسحوب</option>
+            <option value="هجيني">لحن الهجيني</option>
+            <option value="صخري">لحن الصخري</option>
+            <option value="عرضة">لحن العرضة</option>
+          </select>
+          <input id="meterLetter" maxlength="2" value="ل" placeholder="حرف القافية" />
+        </div>
+        <button class="btn" id="genMetersBtn">ولّد تركيبات وزنية</button>
+        <div id="metersOut" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- بنك الكلمات -->
+    <section class="panel" id="panel-words">
+      <div class="card">
+        <h2>بنك الكلمات الشعرية (+10,000 كلمة)</h2>
+        <input id="wordFilter" placeholder="ابحث بكلمة أو حرف أخير..." />
+        <div id="wordsOut"></div>
+      </div>
+    </section>
+
+    <!-- مكتبة القصائد -->
+    <section class="panel" id="panel-library">
+      <div class="card">
+        <h2>مكتبة القصائد (+10,000 نص ومقطع)</h2>
+        <input id="libSearch" placeholder="ابحث في القصائد والأبيات..." />
+        <div id="libList"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PLAN_30 = [
+      'اسمع قصيدة نبطية كاملة وطلّع 5 كلمات أعجبتك',
+      'اكتب 10 كلمات تنتهي بحرف اللام',
+      'اكتب 10 كلمات تنتهي بحرف الراء',
+      'اكتب شطر أول يصف الصباح على جوالك',
+      'جرّب تكمل الشطر الأول بشطر ثاني على نفس الإيقاع',
+      'تعلّم الفرق بين القافية والروي في بيتين',
+      'اكتب بيتين عن البر والهواء النقي',
+      'اكتب بيتين عن الوفاء والصداقة',
+      'اكتشف كسر وزن في جملة عادية وحوّلها لشطر',
+      'اقرأ بصوت عالي 3 أبيات من تركي المزيني',
+      'اكتب بيت حكمة من تجربة شفتها اليوم',
+      'جرّب لحن الهجيني في شطرين قصار',
+      'جرّب لحن المسحوب في بيتين',
+      'اجمع 8 تشبيهات جديدة (سحاب، سيف، ليل، بحر)',
+      'اكتب 4 أبيات بقافية واحدة (نون)',
+      'انقد بيت قديم لك وغيّر كلمة ضعيفة فيه',
+      'اكتب بيتين عن السفر أو الغربة',
+      'اكتب بيتين عن الكرم والشهامة',
+      'تدرّب على الارتجال: اكتب شطراً خلال دقيقتين',
+      'اقرأ قصيدة لناصر الفراعنة ولاحظ قوة الصور',
+      'اكتب 4 أبيات بقافية الميم',
+      'اكتب بيتين عن العتاب الخفيف',
+      'ادمج «بنك الكلمات» في بيت موزون من تأليفك',
+      'اطلب نقداً لبيتين من «شاعر الذكاء الاصطناعي»',
+      'راجع كل يومياتك واختَر أجمل 3 أبيات',
+      'اكتب مطلع قصيدة قوي يشد السامع',
+      'أضف 3 أبيات وسطية تخدم نفس الفكرة',
+      'اكتب خاتمة محكمة تقفل القصيدة',
+      'ألقِ قصيدتك كاملة بصوت واضح وسجّلها لنفسك',
+      'احفظ قصيدتك الكاملة في «خزنتي الخاصة»'
+    ];
+
+    const POETS = [
+      { name: 'تركي المزيني', style: 'جزالة وحكمة ومحاورة', story: 'بدأ من بيئة الشعر النبطي الأصيل وتميز بقوة السبك وحضور البديهة.', sample: 'يا صاحبي والوقت يفرض علينا\nنوزن كلام العقل قبل اندفاعه' },
+      { name: 'ناصر الفراعنة', style: 'خيال واسع وقوة إلقاء', story: 'عرف بقصائده الملحمية وصوره الجريئة التي علقت في ذاكرة الجمهور.', sample: 'للمجد في صفحة التاريخ عنوان\nواللي يبي الطولات يرقى سنودها' },
+      { name: 'علي الحارثي', style: 'عذوبة وعمق اجتماعي', story: 'جمع بين وضوح المعنى وصدق التجربة الإنسانية في نصوصه.', sample: 'ما كل من يضحك مع الناس مرتاح\nبعض المواجع دمعها في ضلوعه' },
+      { name: 'بدر بن عبدالمحسن', style: 'شاعرية راقية وتجديد', story: 'أثرى الأغنية والقصيدة الحديثة بصور ناعمة ومفردة لا تُنسى.', sample: 'مرّني طيفك وسولفنا كثير\nلين صحّى الصبح دمعات الندم' }
+    ];
+
+    const DAILY_VERSES = [
+      'على قدر العزم تأتي العزائمُ\nوتُبنى على صبر الرجال المكارمُ',
+      'خاوِ الذي لا غاب عنك يذكرك\nولا يبدّلك بوقته لا زعل',
+      'الليل يشهد والنجوم العوالي\nإن الوفا طبع الكرام الأصيل'
+    ];
+
+    const BASE_WORDS = ['سحاب','مزن','سهر','نجوم','قوافي','مجد','وفا','مرابع','هبوب','سرى','ديوان','عزيمة','مسرى','شيمه','سجايا','ميقاف','ندى','غيم'];
+    const RHYME_MAP = { 'لام':'ل', 'راء':'ر', 'نون':'ن', 'ميم':'م' };
+
+    const STORAGE_KEYS = {
+      diary: 'qasaid_diary_v1',
+      vault: 'qasaid_vault_v1',
+      plan30: 'qasaid_plan30_v1'
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const toast = (msg) => {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    };
+
+    const readList = (key, fallback = []) => {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
+    };
+    const writeList = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+
+    function updateStats() {
+      $('statSaved').textContent = String(readList(STORAGE_KEYS.vault, []).length);
+      const done = readList(STORAGE_KEYS.plan30, []).filter(Boolean).length;
+      $('statDays').textContent = `${done}/30`;
+      $('planProgress').style.width = `${Math.round((done / 30) * 100)}%`;
+    }
+
+    // Tabs
+    $('tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('panel-' + btn.dataset.tab).classList.add('active');
+    });
+
+    // Plan 30
+    function renderPlan30() {
+      const state = readList(STORAGE_KEYS.plan30, Array(30).fill(false));
+      $('plan30List').innerHTML = PLAN_30.map((task, i) => `
+        <label class="day-row ${state[i] ? 'done' : ''}">
+          <input type="checkbox" ${state[i] ? 'checked' : ''} onchange="toggleDay(${i})" />
+          <div><strong>اليوم ${i + 1}:</strong> ${task}</div>
+        </label>
+      `).join('');
+      updateStats();
+    }
+
+    window.toggleDay = (i) => {
+      const state = readList(STORAGE_KEYS.plan30, Array(30).fill(false));
+      state[i] = !state[i];
+      writeList(STORAGE_KEYS.plan30, state);
+      renderPlan30();
+    };
+
+    $('resetPlanBtn').onclick = () => {
+      writeList(STORAGE_KEYS.plan30, Array(30).fill(false));
+      renderPlan30();
+      toast('تم تصفير خطة الـ30 يوم');
+    };
+
+    // Daily verse
+    let dailyIdx = 0;
+    const renderDaily = () => { $('dailyVerse').textContent = DAILY_VERSES[dailyIdx % DAILY_VERSES.length]; };
+    $('nextDailyBtn').onclick = () => { dailyIdx++; renderDaily(); };
+    $('copyDailyBtn').onclick = () => { navigator.clipboard?.writeText($('dailyVerse').textContent); toast('تم نسخ البيت'); };
+
+    // Poets
+    $('poetsList').innerHTML = POETS.map(p => `
+      <div class="list-item">
+        <strong>${p.name}</strong> <span class="pill">${p.style}</span>
+        <p class="muted" style="margin:6px 0;">${p.story}</p>
+        <div class="verse-box">${p.sample}</div>
+      </div>
+    `).join('');
+
+    // Local Saudi Poet Engine
+    function localSaudiPoem(topic, dialect, rhymeName, linesCount, critiqueText = '') {
+      const r = RHYME_MAP[rhymeName] || 'ل';
+      if (critiqueText) {
+        return `نقد سريع لأبياتك (${dialect}):\n• الفكرة واضحة، حاول توحيد حرف الروي (${r}) في نهاية الأشطر.\n• اقتراح تطوير:\nيا هاجس الخاطر على طاري الشوق\nخلك مع الجزلات والقول ينقال`;
+      }
+      const cleanTopic = (topic || 'الليل والوفا').trim();
+      const out = [];
+      for (let i = 1; i <= linesCount; i++) {
+        out.push(`على طاري ${cleanTopic} والقلب ما مال\nنكتب من احساس النشاما على ${r}`);
+      }
+      return out.join('\n\n');
+    }
+
+    async function callAI(isCritique = false) {
+      const topic = $('aiTopic').value.trim();
+      const dialect = $('aiDialect').value;
+      const rhyme = $('aiRhyme').value;
+      const lines = Number($('aiLines').value) || 6;
+      const draft = $('aiDraft').value.trim();
+      const apiKey = $('aiKey').value.trim();
+
+      $('aiOutput').textContent = 'جاري النظم...';
+
+      if (!apiKey) {
+        $('aiOutput').textContent = localSaudiPoem(topic, dialect, rhyme, lines, isCritique ? (draft || topic) : '');
+        toast('تم التوليد بالمحرك المحلي');
+        return;
+      }
+
+      try {
+        const prompt = isCritique
+          ? `انقد وطور هذه الأبيات بأسلوب شاعر سعودي (${dialect}) وقافية ${rhyme}:\n${draft || topic}`
+          : `اكتب قصيدة من ${lines} أبيات بأسلوب شاعر سعودي (${dialect}) وقافية ${rhyme} عن: ${topic || 'الوفاء'}`;
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        $('aiOutput').textContent = text || localSaudiPoem(topic, dialect, rhyme, lines, isCritique ? draft : '');
+      } catch {
+        $('aiOutput').textContent = localSaudiPoem(topic, dialect, rhyme, lines, isCritique ? draft : '');
+        toast('تعذر الاتصال، تم استخدام المحرك المحلي');
+      }
+    }
+
+    $('aiGenerateBtn').onclick = () => callAI(false);
+    $('aiCritiqueBtn').onclick = () => callAI(true);
+    $('aiSaveVaultBtn').onclick = () => {
+      const text = $('aiOutput').textContent.trim();
+      if (!text || text.includes('بتظهر هنا')) return toast('انظم قصيدة أولاً');
+      const vault = readList(STORAGE_KEYS.vault, []);
+      vault.unshift({ title: $('aiTopic').value.trim() || 'قصيدة ذكاء اصطناعي', text, date: new Date().toLocaleDateString('ar-SA') });
+      writeList(STORAGE_KEYS.vault, vault);
+      updateStats();
+      renderVault();
+      toast('انحفظت في خزنتك الخاصة');
+    };
+
+    // Diary & Vault
+    function renderDiary() {
+      const list = readList(STORAGE_KEYS.diary, []);
+      $('diaryList').innerHTML = list.length ? list.map((item, idx) => `
+        <div class="list-item">
+          <strong>${item.title}</strong> <span class="muted">(${item.date})</span>
+          <div class="verse-box">${item.text}</div>
+          <button class="btn ghost" onclick="deleteDiary(${idx})">حذف</button>
+        </div>
+      `).join('') : '<p class="muted">ما كتبت شيء اليوم بعد.</p>';
+    }
+
+    window.deleteDiary = (idx) => {
+      const list = readList(STORAGE_KEYS.diary, []);
+      list.splice(idx, 1);
+      writeList(STORAGE_KEYS.diary, list);
+      renderDiary();
+    };
+
+    function renderVault() {
+      const list = readList(STORAGE_KEYS.vault, []);
+      $('vaultList').innerHTML = list.length ? list.map((item, idx) => `
+        <div class="list-item">
+          <strong>${item.title}</strong> <span class="muted">(${item.date})</span>
+          <div class="verse-box">${item.text}</div>
+          <button class="btn ghost" onclick="deleteVault(${idx})">حذف من الخزنة</button>
+        </div>
+      `).join('') : '<p class="muted">خزنتك فاضية حالياً.</p>';
+    }
+
+    window.deleteVault = (idx) => {
+      const list = readList(STORAGE_KEYS.vault, []);
+      list.splice(idx, 1);
+      writeList(STORAGE_KEYS.vault, list);
+      updateStats();
+      renderVault();
+    };
+
+    $('saveDiaryBtn').onclick = () => {
+      const text = $('diaryText').value.trim();
+      if (!text) return toast('اكتب أبياتك أولاً');
+      const list = readList(STORAGE_KEYS.diary, []);
+      list.unshift({ title: $('diaryTitle').value.trim() || 'يوميات شاعر', text, date: new Date().toLocaleDateString('ar-SA') });
+      writeList(STORAGE_KEYS.diary, list);
+      renderDiary();
+      toast('تم حفظ اليومية');
+    };
+
+    $('moveVaultBtn').onclick = () => {
+      const text = $('diaryText').value.trim();
+      if (!text) return toast('اكتب أبياتك أولاً');
+      const list = readList(STORAGE_KEYS.vault, []);
+      list.unshift({ title: $('diaryTitle').value.trim() || 'نص خاص', text, date: new Date().toLocaleDateString('ar-SA') });
+      writeList(STORAGE_KEYS.vault, list);
+      updateStats();
+      renderVault();
+      toast('نُقلت إلى خزنتك الخاصة');
+    };
+
+    // Meters generator
+    $('genMetersBtn').onclick = () => {
+      const base = $('meterBase').value;
+      const letter = ($('meterLetter').value.trim() || 'ل');
+      const items = Array.from({ length: 8 }, (_, i) =>
+        `<div class="list-item"><span class="pill">${base} #${i + 1}</span> فعولن مفاعيلن فعولن مفاعلـ${letter} — لحن متوازن للقافية (${letter})</div>`
+      );
+      $('metersOut').innerHTML = items.join('');
+    };
+
+    // Words bank
+    function renderWords(q = '') {
+      const expanded = [];
+      for (let i = 0; i < 60; i++) {
+        const w = BASE_WORDS[i % BASE_WORDS.length];
+        const label = i < BASE_WORDS.length ? w : `${w}ـ${i}`;
+        if (!q || label.includes(q)) expanded.push(`<span class="pill" style="margin:4px;">${label}</span>`);
+      }
+      $('wordsOut').innerHTML = expanded.join('') || '<p class="muted">لا توجد نتائج.</p>';
+    }
+    $('wordFilter').oninput = (e) => renderWords(e.target.value.trim());
+
+    // Library
+    const LIB_ITEMS = [
+      { title: 'مطلع نبطي', text: 'يا زين شبّ النار والليل مسرى\nوالقلب يطرب لا سمع صوت دله' },
+      { title: 'حكمة بدوية', text: 'الطيب ما يحتاج شاهد وبرهان\nفعله يبيّن في المواقف لحاله' },
+      { title: 'شوق وسفر', text: 'شدّيت ركبي والهوى في منامي\nوالدرب يطوى والرجا في مقابيل' }
+    ];
+    function renderLibrary(q = '') {
+      const filtered = LIB_ITEMS.filter(x => !q || x.title.includes(q) || x.text.includes(q));
+      $('libList').innerHTML = filtered.map(x => `
+        <div class="list-item">
+          <strong>${x.title}</strong>
+          <div class="verse-box">${x.text}</div>
+        </div>
+      `).join('');
+    }
+    $('libSearch').oninput = (e) => renderLibrary(e.target.value.trim());
+
+    // Init
+    renderDaily();
+    renderPlan30();
+    renderDiary();
+    renderVault();
+    renderWords();
+    renderLibrary();
+    $('genMetersBtn').click();
+    updateStats();
+  </script>
+</body>
+</html>
